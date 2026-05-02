@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Roxy's Beauty Anywhere On The Go | Miami Mobile Cosmetologist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --rose: #c9727a;
+    --blush: #f2d4d7;
+    --champagne: #f7efe8;
+    --gold: #b8966a;
+    --deep: #2b1a1c;
+    --soft: #7a5c60;
+    --white: #fdfaf9;
+  }
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–white);
+color: var(–deep);
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed; top: 0; width: 100%; z-index: 100;
+display: flex; align-items: center; justify-content: space-between;
+padding: 1.2rem 3rem;
+background: rgba(253,250,249,0.92);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(201,114,122,0.15);
+}
+.nav-logo {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.15rem;
+color: var(–rose);
+letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+color: var(–soft); text-decoration: none; transition: color .25s;
+}
+.nav-links a:hover { color: var(–rose); }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: grid; place-items: center;
+background: linear-gradient(155deg, var(–champagne) 0%, var(–blush) 55%, #e8c4c8 100%);
+position: relative; overflow: hidden;
+padding: 8rem 2rem 4rem;
+text-align: center;
+}
+.hero::before {
+content: ‘’;
+position: absolute; inset: 0;
+background: radial-gradient(ellipse at 70% 30%, rgba(184,150,106,0.18) 0%, transparent 60%),
+radial-gradient(ellipse at 20% 80%, rgba(201,114,122,0.15) 0%, transparent 55%);
+}
+.hero-inner { position: relative; z-index: 1; max-width: 760px; }
+.hero-tag {
+display: inline-block;
+font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+color: var(–gold); border: 1px solid var(–gold);
+padding: 0.4rem 1.2rem; border-radius: 100px; margin-bottom: 1.8rem;
+animation: fadeUp .8s ease both;
+}
+.hero h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.8rem, 7vw, 5rem);
+line-height: 1.1;
+color: var(–deep);
+animation: fadeUp .9s .1s ease both;
+}
+.hero h1 em { color: var(–rose); font-style: italic; }
+.hero-sub {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+color: var(–soft); margin: 1.4rem 0 2.4rem;
+font-weight: 400; line-height: 1.6;
+animation: fadeUp 1s .2s ease both;
+}
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; animation: fadeUp 1s .3s ease both; }
+.btn {
+padding: 0.9rem 2.2rem; border-radius: 100px;
+font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+text-decoration: none; font-weight: 500; transition: all .25s;
+font-family: ‘Jost’, sans-serif;
+}
+.btn-primary { background: var(–rose); color: #fff; border: 2px solid var(–rose); }
+.btn-primary:hover { background: #b55e66; border-color: #b55e66; transform: translateY(-2px); }
+.btn-outline { background: transparent; color: var(–deep); border: 2px solid var(–deep); }
+.btn-outline:hover { background: var(–deep); color: #fff; transform: translateY(-2px); }
+
+.hero-floats {
+position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+}
+.petal {
+position: absolute; border-radius: 50% 0 50% 0;
+opacity: 0.18; animation: drift linear infinite;
+}
+.petal:nth-child(1) { width:60px;height:60px; background:var(–rose); top:10%;left:5%; animation-duration:18s; animation-delay:0s; }
+.petal:nth-child(2) { width:40px;height:40px; background:var(–gold); top:60%;left:90%; animation-duration:22s; animation-delay:-5s; }
+.petal:nth-child(3) { width:80px;height:80px; background:var(–blush); top:80%;left:15%; animation-duration:26s; animation-delay:-10s; }
+.petal:nth-child(4) { width:30px;height:30px; background:var(–rose); top:20%;left:80%; animation-duration:20s; animation-delay:-3s; }
+
+@keyframes drift {
+0%,100% { transform: translateY(0) rotate(0deg); }
+50% { transform: translateY(-30px) rotate(180deg); }
+}
+@keyframes fadeUp {
+from { opacity:0; transform:translateY(24px); }
+to { opacity:1; transform:translateY(0); }
+}
+
+/* ── SECTIONS ── */
+section { padding: 5rem 2rem; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label {
+font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+color: var(–gold); margin-bottom: 0.6rem;
+}
+.section-title {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2rem, 4vw, 2.8rem);
+line-height: 1.2; margin-bottom: 1rem;
+}
+.section-title em { color: var(–rose); font-style: italic; }
+.section-desc {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.15rem; color: var(–soft); max-width: 560px; line-height: 1.7;
+}
+
+/* ── ABOUT ── */
+.about { background: var(–white); }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+.about-visual {
+background: linear-gradient(135deg, var(–blush), var(–champagne));
+border-radius: 60% 40% 55% 45% / 50% 55% 45% 50%;
+aspect-ratio: 1; display: grid; place-items: center;
+font-size: 6rem;
+box-shadow: 0 20px 60px rgba(201,114,122,0.2);
+}
+.about-text p {
+font-size: 1rem; line-height: 1.8; color: var(–soft); margin-bottom: 1rem;
+}
+.about-stats { display: flex; gap: 2rem; margin-top: 2rem; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat-num { font-family: ‘Playfair Display’, serif; font-size: 2.2rem; color: var(–rose); }
+.stat-label { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(–soft); }
+
+/* ── SERVICES ── */
+.services { background: var(–champagne); }
+.services-intro { margin-bottom: 3rem; }
+.services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+.service-cat {
+background: var(–white); border-radius: 20px;
+padding: 2rem; border: 1px solid rgba(201,114,122,0.12);
+transition: transform .25s, box-shadow .25s;
+}
+.service-cat:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(201,114,122,0.15); }
+.service-cat-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+.service-cat h3 {
+font-family: ‘Playfair Display’, serif; font-size: 1.2rem;
+color: var(–rose); margin-bottom: 1rem;
+}
+.service-cat ul { list-style: none; }
+.service-cat ul li {
+font-size: 0.9rem; color: var(–soft); padding: 0.35rem 0;
+border-bottom: 1px solid rgba(201,114,122,0.1);
+display: flex; align-items: center; gap: 0.5rem;
+}
+.service-cat ul li:last-child { border-bottom: none; }
+.service-cat ul li::before { content: ‘✦’; color: var(–gold); font-size: 0.5rem; flex-shrink: 0; }
+
+/* ── POLICY SECTIONS ── */
+.policy-section { background: var(–white); }
+.policy-section.alt { background: var(–champagne); }
+.policy-box {
+background: var(–white); border-radius: 20px;
+padding: 2.5rem; border-left: 4px solid var(–rose);
+box-shadow: 0 4px 30px rgba(43,26,28,0.06);
+}
+.policy-box.gold { border-left-color: var(–gold); }
+.policy-box.deep { border-left-color: var(–deep); }
+.policy-box h3 {
+font-family: ‘Playfair Display’, serif; font-size: 1.3rem;
+color: var(–deep); margin-bottom: 1.2rem;
+display: flex; align-items: center; gap: 0.6rem;
+}
+.policy-box p, .policy-box li {
+font-size: 0.95rem; color: var(–soft); line-height: 1.8; margin-bottom: 0.6rem;
+}
+.policy-box ul, .policy-box ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+.policy-box strong { color: var(–deep); font-weight: 500; }
+.policy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+/* ── CONTACT ── */
+.contact { background: var(–deep); color: var(–white); text-align: center; }
+.contact .section-title { color: var(–white); }
+.contact .section-title em { color: var(–blush); }
+.contact .section-label { color: var(–blush); opacity: 0.7; }
+.contact-cards { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; margin-top: 3rem; }
+.contact-card {
+background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+border-radius: 16px; padding: 1.8rem 2.5rem; min-width: 200px;
+transition: background .25s;
+}
+.contact-card:hover { background: rgba(255,255,255,0.1); }
+.contact-card .icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+.contact-card .label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(–blush); opacity: 0.6; margin-bottom: 0.3rem; }
+.contact-card .value { font-size: 0.95rem; color: var(–blush); font-weight: 400; }
+.contact-card a { color: var(–blush); text-decoration: none; }
+.contact-card a:hover { text-decoration: underline; }
+
+/* ── FOOTER ── */
+footer {
+background: #1a0f10; text-align: center;
+padding: 2rem; font-size: 0.8rem; color: rgba(247,239,232,0.4);
+}
+footer span { color: var(–rose); }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+nav { padding: 1rem 1.5rem; }
+.nav-links { gap: 1rem; }
+.nav-links a { font-size: 0.7rem; }
+.about-grid { grid-template-columns: 1fr; }
+.about-visual { max-width: 200px; margin: 0 auto; }
+.hero-btns { flex-direction: column; align-items: center; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- NAV -->
+
+<nav>
+  <div class="nav-logo">Roxy's Beauty ✦ Anywhere</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#policies">Policies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <div class="hero-floats">
+    <div class="petal"></div><div class="petal"></div>
+    <div class="petal"></div><div class="petal"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-tag">✦ Mobile Beauty Services · Miami, FL</div>
+    <h1>Beauty, <em>Anywhere</em><br>On The Go</h1>
+    <p class="hero-sub">Professional licensed cosmetologist bringing luxury hair & makeup<br>to your home, workplace, or event — wherever you are.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn btn-primary">Book Your Session</a>
+      <a href="#services" class="btn btn-outline">View Services</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">💄</div>
+      <div class="about-text">
+        <p class="section-label">About Roxy</p>
+        <h2 class="section-title">Your Beauty,<br><em>Your Space</em></h2>
+        <p>I'm Roxana — a professional licensed cosmetologist with over 10 years of experience and an unwavering passion for the art of beauty. I specialize in mobile hair and makeup services, bringing my full kit and expertise directly to you.</p>
+        <p>Whether it's your home, office, hotel, or event venue in Miami and surrounding areas — I come to you, so you can look and feel your absolute best without the hassle of travel.</p>
+        <p>Mobile services to beautify anywhere, from home to work to your most special events.</p>
+        <div class="about-stats">
+          <div class="stat"><div class="stat-num">10+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Licensed</div></div>
+          <div class="stat"><div class="stat-num">Miami</div><div class="stat-label">& Surrounding Areas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-intro">
+      <p class="section-label">What I Offer</p>
+      <h2 class="section-title">Hair & Makeup <em>Services</em></h2>
+      <p class="section-desc">A full range of professional beauty services brought directly to your location anywhere in Miami, FL.</p>
+    </div>
+    <div class="services-grid">
+
+```
+  <div class="service-cat">
+    <div class="service-cat-icon">✂️</div>
+    <h3>Hair Cuts & Styling</h3>
+    <ul>
+      <li>Women's haircut & style</li>
+      <li>Men's haircut</li>
+      <li>Children's haircut</li>
+      <li>Blowout & blow dry</li>
+      <li>Flat iron / silk press</li>
+      <li>Curling / wave styling</li>
+      <li>Updo & special occasion styles</li>
+      <li>Bridal hair styling</li>
+      <li>Braids & protective styles</li>
+    </ul>
+  </div>
+
+  <div class="service-cat">
+    <div class="service-cat-icon">🎨</div>
+    <h3>Hair Color & Treatments</h3>
+    <ul>
+      <li>Full color application</li>
+      <li>Root touch-up</li>
+      <li>Highlights & lowlights</li>
+      <li>Balayage & ombré</li>
+      <li>Color correction</li>
+      <li>Gloss & toning treatments</li>
+      <li>Keratin smoothing treatment</li>
+      <li>Deep conditioning treatment</li>
+      <li>Scalp treatments</li>
+    </ul>
+  </div>
+
+  <div class="service-cat">
+    <div class="service-cat-icon">💆</div>
+    <h3>Hair Extensions & Texture</h3>
+    <ul>
+      <li>Clip-in extension application</li>
+      <li>Tape-in extensions</li>
+      <li>Natural hair care & styling</li>
+      <li>Relaxer / texturizer</li>
+      <li>Twist outs & braid outs</li>
+      <li>Loc styling & maintenance</li>
+    </ul>
+  </div>
+
+  <div class="service-cat">
+    <div class="service-cat-icon">💄</div>
+    <h3>Makeup Services</h3>
+    <ul>
+      <li>Full glam makeup application</li>
+      <li>Natural / no-makeup makeup</li>
+      <li>Bridal makeup</li>
+      <li>Bridesmaid / wedding party makeup</li>
+      <li>Event & special occasion makeup</li>
+      <li>Editorial & photoshoot makeup</li>
+      <li>Airbrush makeup</li>
+      <li>Prom & quinceañera makeup</li>
+    </ul>
+  </div>
+
+  <div class="service-cat">
+    <div class="service-cat-icon">👁️</div>
+    <h3>Eye & Enhancement Services</h3>
+    <ul>
+      <li>Eyebrow shaping & waxing</li>
+      <li>Eyebrow tinting</li>
+      <li>False lash application</li>
+      <li>Strip lash application</li>
+      <li>Eyeliner application & design</li>
+      <li>Contouring & highlighting</li>
+    </ul>
+  </div>
+
+  <div class="service-cat">
+    <div class="service-cat-icon">🌟</div>
+    <h3>Specialty & Event Packages</h3>
+    <ul>
+      <li>Bridal packages (hair + makeup)</li>
+      <li>Wedding party group rates</li>
+      <li>Corporate event beauty</li>
+      <li>Quinceañera packages</li>
+      <li>Sweet 16 & milestone events</li>
+      <li>Photo & video shoot packages</li>
+      <li>On-location event touch-ups</li>
+    </ul>
+  </div>
+
+</div>
+```
+
+  </div>
+</section>
+
+<!-- POLICIES -->
+
+<section class="policy-section" id="policies">
+  <div class="container">
+    <p class="section-label">Policies</p>
+    <h2 class="section-title" style="margin-bottom:3rem;">Refund, Cancellation <em>& Terms</em></h2>
+
+```
+<!-- REFUND POLICY -->
+<div style="margin-bottom:3rem;">
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:1.5rem; color:var(--rose);">💳 Refund & Dispute Policy</h3>
+  <div class="policy-grid">
+    <div class="policy-box">
+      <h3>💰 Deposits & Payments</h3>
+      <p><strong>All deposits are non-refundable.</strong> A deposit is required to secure your appointment and is applied toward the total cost of your service.</p>
+      <p>Remaining balances are due in full at the time of service. Accepted payment methods: Cash, Zelle, Venmo, CashApp, and major credit/debit cards.</p>
+    </div>
+    <div class="policy-box gold">
+      <h3>🔄 Service Satisfaction</h3>
+      <p>Client satisfaction is my top priority. If you are unsatisfied with any service, please <strong>communicate concerns before leaving the appointment</strong>. I will make reasonable adjustments at no additional charge during the session.</p>
+      <p>Refunds are <strong>not issued</strong> after services have been rendered and the client has left. Beauty services are personal in nature and results may vary based on hair/skin type and condition.</p>
+    </div>
+    <div class="policy-box deep">
+      <h3>⚠️ Disputes & Chargebacks</h3>
+      <p>By booking an appointment, clients agree to resolve any concerns directly with Roxy's Beauty prior to initiating a chargeback or payment dispute.</p>
+      <p>Unauthorized chargebacks will be disputed with full documentation. Clients who file fraudulent chargebacks will be permanently banned from booking future services.</p>
+      <p>If a dispute cannot be resolved, it shall be governed by the laws of the State of <strong>Florida</strong>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CANCELLATION POLICY -->
+<div style="margin-bottom:3rem;">
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:1.5rem; color:var(--rose);">📅 Cancellation Policy</h3>
+  <div class="policy-box" style="max-width:900px;">
+    <h3>🗓️ Cancellation & Rescheduling</h3>
+    <ul>
+      <li><strong>48+ hours notice:</strong> Appointment may be rescheduled at no charge. Deposit transfers to your new date.</li>
+      <li><strong>24–48 hours notice:</strong> A rescheduling fee of 25% of the service total may apply. Deposit is retained.</li>
+      <li><strong>Less than 24 hours notice:</strong> Deposit is forfeited. Full payment may be required to rebook.</li>
+      <li><strong>Same-day cancellations:</strong> 50% of the service total is due before rebooking will be accepted.</li>
+      <li><strong>No-shows:</strong> Full service amount is forfeited. Client must pay 100% of service cost upfront to schedule future appointments.</li>
+    </ul>
+    <p style="margin-top:1rem;"><strong>Emergency exceptions</strong> (medical emergency, family bereavement) will be considered on a case-by-case basis with documentation. Please reach out as soon as possible.</p>
+    <p><strong>Roxy's Beauty reserves the right</strong> to cancel or reschedule appointments due to illness, emergency, or unforeseen circumstances. In such cases, all deposits will be fully refunded or transferred at the client's discretion.</p>
+    <p style="margin-top:1rem; font-size:0.85rem; color:var(--gold);">✦ Please be courteous — your appointment time is reserved exclusively for you. Late cancellations impact other clients and the business.</p>
+  </div>
+</div>
+
+<!-- TERMS & CONDITIONS -->
+<div>
+  <h3 style="font-family:'Playfair Display',serif; font-size:1.5rem; margin-bottom:1.5rem; color:var(--rose);">📋 Terms & Conditions</h3>
+  <div class="policy-grid">
+    <div class="policy-box">
+      <h3>📍 Mobile Service Terms</h3>
+      <ul>
+        <li>Client is responsible for providing a clean, well-lit, and safe space for services.</li>
+        <li>A travel fee may apply depending on location and distance from Miami, FL.</li>
+        <li>Parking must be available and accessible for the stylist at no cost to the stylist.</li>
+        <li>Services are provided in the Miami-Dade and Broward County areas. Extended travel arrangements may be negotiated.</li>
+      </ul>
+    </div>
+    <div class="policy-box gold">
+      <h3>👤 Client Responsibilities</h3>
+      <ul>
+        <li>Clients must disclose any known allergies, scalp conditions, or skin sensitivities before services begin.</li>
+        <li>A patch test may be required for color services on new clients.</li>
+        <li>Roxy's Beauty is not liable for adverse reactions caused by undisclosed conditions.</li>
+        <li>Children under 12 must be accompanied by a parent or guardian during the service.</li>
+      </ul>
+    </div>
+    <div class="policy-box deep">
+      <h3>🕐 Appointment Timeliness</h3>
+      <ul>
+        <li>Please be ready at your scheduled time. A 15-minute grace period is extended.</li>
+        <li>After 15 minutes, the appointment may be shortened or rescheduled and the deposit forfeited.</li>
+        <li>Roxy's Beauty will notify clients if running behind schedule due to traffic or prior appointments.</li>
+      </ul>
+    </div>
+    <div class="policy-box">
+      <h3>📸 Photography & Privacy</h3>
+      <ul>
+        <li>By booking, clients consent to before/after photos being taken for portfolio and social media use.</li>
+        <li>If you do not wish to be photographed, please inform Roxy's Beauty at the time of booking.</li>
+        <li>Client personal information is kept confidential and never sold to third parties.</li>
+      </ul>
+    </div>
+    <div class="policy-box gold">
+      <h3>⚕️ Health & Safety</h3>
+      <ul>
+        <li>Services may be refused if the client presents with a contagious scalp or skin condition (e.g., head lice, ringworm, open sores).</li>
+        <li>All tools and equipment are sanitized and disinfected between every client.</li>
+        <li>Roxy's Beauty follows all Florida Department of Business & Professional Regulation (DBPR) sanitation standards.</li>
+      </ul>
+    </div>
+    <div class="policy-box deep">
+      <h3>⚖️ Liability & Governing Law</h3>
+      <ul>
+        <li>Roxy's Beauty is not liable for damage to clothing, furnishings, or personal property during services.</li>
+        <li>Results of chemical services (color, relaxers, keratin) depend on hair history and condition; outcomes are not guaranteed.</li>
+        <li>These terms are governed by the laws of the State of <strong>Florida</strong>.</li>
+        <li>By booking, clients acknowledge and agree to all policies and terms listed herein.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container">
+    <p class="section-label">Get In Touch</p>
+    <h2 class="section-title">Ready to <em>Glow?</em></h2>
+    <p style="font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:rgba(247,239,232,0.65); margin-top:0.5rem;">Book your mobile beauty session today. I come to you — Miami & surrounding areas.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="icon">📧</div>
+        <div class="label">Email</div>
+        <div class="value"><a href="mailto:UHORoxanaB@gmail.com">UHORoxanaB@gmail.com</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📞</div>
+        <div class="label">Phone / Text</div>
+        <div class="value"><a href="tel:7868379186">(786) 837-9186</a></div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">📍</div>
+        <div class="label">Service Area</div>
+        <div class="value">Miami, FL & Surrounding Areas</div>
+      </div>
+      <div class="contact-card">
+        <div class="icon">💬</div>
+        <div class="label">WhatsApp / Text</div>
+        <div class="value"><a href="sms:7868379186">Text us to book</a></div>
+      </div>
+    </div>
+    <div style="margin-top:3rem;">
+      <a href="mailto:UHORoxanaB@gmail.com" class="btn btn-primary" style="font-size:0.9rem; padding:1rem 2.8rem;">✦ Book Your Appointment</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Roxy's Beauty Anywhere On The Go</span> · Miami, FL · Licensed Cosmetologist · All Rights Reserved</p>
+  <p style="margin-top:0.5rem; font-size:0.72rem;">By booking, you agree to all policies and terms listed on this site.</p>
+</footer>
+
+</body>
+</html>
